@@ -1,6 +1,5 @@
 from fastapi import FastAPI, HTTPException, Depends, UploadFile, File, BackgroundTasks
 from fastapi.security import APIKeyHeader
-from fastapi.middleware.cors import CORSMiddleware
 from typing import List
 import os
 import logging
@@ -22,15 +21,9 @@ classifier = ImageClassifier()
 
 # Initialize an app
 app = FastAPI(title=APP_NAME, version=VERSION)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+
 
 logging.info(f"App started: {APP_NAME} v{VERSION}")
-
 
 # API key verification
 api_key_header = APIKeyHeader(name='X-API-Key')
